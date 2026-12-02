@@ -5,19 +5,47 @@ ZIP_FILE:      CS213_A2_Part2_S05_20251324_20250699_20250083_20250378.zip
 
 ID1:           20251324
 NAME1:         Muhammad Ahmed Noureldin Abdelghany
-FILES1:        TicTacToe4x4_Game.cpp, TicTacToe4x4_Game.h, Pyramid_Game.cpp, Pyramid_Game.h
+FILES1: {
+    "TicTacToe4x4_Game.cpp",
+    "TicTacToe4x4_Game.h",
+    "Pyramid_Game.cpp",
+    "Pyramid_Game.h",
+    "Memory_Game.cpp",
+    "Memory_Game.h",
+}
 
 ID2:           20250699
 NAME2:         Nabil Mohamed Bahget Mohamed
-FILES2:        Diamond_Game.cpp, Diamond_Game.h, Misere_Game.cpp, Misere_Game.h
+FILES2: {
+    "Diamond_Game.cpp",
+    "Diamond_Game.h",
+    "Misere_Game.cpp",
+    "Misere_Game.h",
+    "Memory_Game.cpp",
+    "Memory_Game.h",
+}
 
 ID3:           20250083
 NAME3:         Eslam Ahmed Abdelaziz Ahmed
-FILES3:        FourInARow_Game.cpp, FourInARow_Game.h, SUS_Game.cpp, SUS_Game.h
+FILES3: {
+    "FourInARow_Game.cpp",
+    "FourInARow_Game.h",
+    "SUS_Game.cpp",
+    "SUS_Game.h",
+    "Numerical_Game.cpp",
+    "Numerical_Game.h",
+}
 
 ID4:           20250378
 NAME4:         Abdelrahman Haithem Mostafa Said
-FILES4:        TicTacToe5x5_Game.cpp, TicTacToe5x5_Game.h, WordTicTacToe_Game.cpp, WordTicTacToe_Game.h
+FILES4: {
+    "TicTacToe5x5_Game.cpp",
+    "TicTacToe5x5_Game.h",
+    "WordTicTacToe_Game.cpp",
+    "WordTicTacToe_Game.h",
+    "Numerical_Game.cpp",
+    "Numerical_Game.h",
+}
 
 GITHUB: https://github.com/Muhammad-Ahmed-Noureldin/Board-Games.git
 VIDEO_DESIGN:
