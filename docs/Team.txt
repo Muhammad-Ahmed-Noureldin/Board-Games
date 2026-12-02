@@ -12,6 +12,10 @@ FILES1: {
     "Pyramid_Game.h",
     "Memory_Game.cpp",
     "Memory_Game.h",
+    "Obstacles_Game.cpp",
+    "Obstacles_Game.h",
+    "Ultimate_Game.cpp",
+    "Ultimate_Game.h",
 }
 
 ID2:           20250699
@@ -23,6 +27,10 @@ FILES2: {
     "Misere_Game.h",
     "Memory_Game.cpp",
     "Memory_Game.h",
+    "Obstacles_Game.cpp",
+    "Obstacles_Game.h",
+    "Ultimate_Game.cpp",
+    "Ultimate_Game.h",
 }
 
 ID3:           20250083
@@ -34,6 +42,10 @@ FILES3: {
     "SUS_Game.h",
     "Numerical_Game.cpp",
     "Numerical_Game.h",
+    "Infinity_Game.cpp",
+    "Infinity_Game.h",
+    "Ultimate_Game.cpp",
+    "Ultimate_Game.h",
 }
 
 ID4:           20250378
@@ -45,6 +57,10 @@ FILES4: {
     "WordTicTacToe_Game.h",
     "Numerical_Game.cpp",
     "Numerical_Game.h",
+    "Infinity_Game.cpp",
+    "Infinity_Game.h",
+    "Ultimate_Game.cpp",
+    "Ultimate_Game.h",
 }
 
 GITHUB: https://github.com/Muhammad-Ahmed-Noureldin/Board-Games.git
