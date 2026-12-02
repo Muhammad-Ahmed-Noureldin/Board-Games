@@ -1,0 +1,210 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor<<fw>> #F6F9FF
+  BorderColor<<fw>> #4263EB
+  BackgroundColor<<xo>> #F5FBF7
+  BorderColor<<xo>> #2F9E44
+  BackgroundColor<<entry>> #FFF8E6
+  BorderColor<<entry>> #E8A317
+  BackgroundColor<<enumeration>> #F6F9FF
+  BorderColor<<enumeration>> #4263EB
+}
+
+title CS213 Assignment 3: Board Game Framework (namespace bgf) and XO example
+
+package "Framework: BoardGame_Framework.h (namespace bgf)" {
+
+  enum PlayerType <<enumeration>> {
+    HUMAN
+    RANDOM
+    AI
+  }
+
+  enum GameStatus <<enumeration>> {
+    IN_PROGRESS
+    WIN
+    LOSE
+    DRAW
+  }
+
+  class "Move<T>" as Move <<fw>> {
+    #x : int
+    #y : int
+    #symbol : T
+    #origin : optional<pair<int,int>>
+    +Move(x, y, symbol)
+    +Move(x, y, symbol, from_x, from_y)
+    +Move(x, y, symbol, origin : optional<pair<int,int>>)
+    +{virtual} ~Move()
+    +get_x() : int
+    +get_y() : int
+    +get_symbol() : T
+    +get_origin() : optional<pair<int,int>>
+    +get_from_x() : optional<int>
+    +get_from_y() : optional<int>
+    +has_origin() : bool
+  }
+
+  abstract class "Board<T>" as Board <<fw>> {
+    #rows : int
+    #columns : int
+    #board : vector<vector<T>>
+    #n_moves : int = 0
+    +Board(rows, columns, blank = T{})
+    +{virtual} ~Board()
+    +{abstract} update_board(move : Move<T>) : bool
+    +{abstract} is_win(player : Player<T>) : bool {query}
+    +{abstract} is_draw(player : Player<T>) : bool {query}
+    +{virtual} is_lose(player : Player<T>) : bool {query}
+    +{virtual} game_is_over(player : Player<T>) : bool {query}
+    +{virtual} undo_move(move : Move<T>) : bool
+    +{virtual} clone() : unique_ptr<Board<T>> {query}
+    +{virtual} get_valid_moves(symbol : T) : vector<Move<T>> {query}
+    +{virtual} get_display_matrix() : vector<vector<T>> {query}
+    +get_board_matrix() : vector<vector<T>>&
+    +get_rows() : int
+    +get_columns() : int
+    +get_n_moves() : int
+    +get_cell(x, y) : T
+    +in_bounds(x, y) : bool
+  }
+
+  class "Player<T>" as Player <<fw>> {
+    #name : string
+    #symbol : T
+    #type : PlayerType
+    #boardPtr : const Board<T>* = nullptr
+    +Player(name, symbol, type)
+    +{virtual} ~Player()
+    +get_name() : string
+    +get_symbol() : T
+    +get_type() : PlayerType
+    +set_board_ptr(b : const Board<T>*)
+    +get_board_ptr() : const Board<T>*
+    +{virtual} choose_move() : optional<Move<T>>
+  }
+
+  class "RandomPlayer<T>" as RandomPlayer <<fw>> {
+    -rng : mt19937
+    +RandomPlayer(name, symbol)
+    +choose_move() : optional<Move<T>>
+  }
+
+  abstract class "UI<T>" as UI <<fw>> {
+    +{virtual} ~UI()
+    +{abstract} display_message(message : string)
+    +{abstract} display_board_matrix(matrix : vector<vector<T>>) {query}
+    +{abstract} setup_players() : array<shared_ptr<Player<T>>,2>
+    +{abstract} get_human_move(player : Player<T>) : optional<Move<T>>
+  }
+
+  class "ConsoleUI<T>" as ConsoleUI <<fw>> {
+    #cell_width : int
+    #prompt_player_name(label : string) : string
+    #prompt_player_type(label : string) : PlayerType
+    +ConsoleUI(width = 3)
+    +display_message(message : string)
+    +display_board_matrix(matrix : vector<vector<T>>) {query}
+  }
+
+  class "GameEngine<T>" as GameEngine <<fw>> {
+    -boardPtr : shared_ptr<Board<T>>
+    -players : array<shared_ptr<Player<T>>,2>
+    -ui : shared_ptr<UI<T>>
+    -current_turn : int = 0
+    -status : GameStatus = IN_PROGRESS
+    -status_message : string
+    +GameEngine(b, p, u = nullptr)
+    +get_board() : const Board<T>&
+    +get_current_player() : const Player<T>&
+    +get_status() : GameStatus
+    +get_status_message() : string
+    +submit_move(move : Move<T>) : bool
+    +step_ai() : bool
+    +run()
+  }
+  note bottom of GameEngine : Do not inherit
+
+  Player <|-- RandomPlayer
+  UI <|-- ConsoleUI
+
+  GameEngine --> "1" Board
+  GameEngine --> "2" Player
+  GameEngine --> "0..1" UI
+  Player ..> Board : boardPtr (non-owning)
+  Board ..> Move : uses
+  Player ..> Move : uses
+  UI ..> Move : uses
+  Player ..> PlayerType
+  ConsoleUI ..> PlayerType : prompt_player_type()
+  GameEngine ..> GameStatus
+}
+
+package "XO example: XO_Game.h / XO_Game.cpp" {
+
+  class XOBoard <<xo>> {
+    -{static} BLANK : char = ' '
+    +XOBoard()
+    +update_board(move : Move<char>) : bool
+    +undo_move(move : Move<char>) : bool
+    +is_win(player : Player<char>) : bool {query}
+    +is_draw(player : Player<char>) : bool {query}
+    +clone() : unique_ptr<Board<char>> {query}
+    +get_valid_moves(symbol : char) : vector<Move<char>> {query}
+  }
+
+  class XOMinimaxPlayer <<xo>> {
+    -opponent_symbol() : char {query}
+    -minimax(sim_board : Board<char>&, depth : int, is_maximizing : bool) : int {query}
+    +XOMinimaxPlayer(name, symbol)
+    +choose_move() : optional<Move<char>>
+  }
+
+  class XOConsoleUI <<xo>> {
+    +XOConsoleUI()
+    +setup_players() : array<shared_ptr<Player<char>>,2>
+    +get_human_move(player : Player<char>) : optional<Move<char>>
+  }
+
+  Board <|-- XOBoard : T = char
+  Player <|-- XOMinimaxPlayer : T = char
+  ConsoleUI <|-- XOConsoleUI : T = char
+
+  XOConsoleUI ..> RandomPlayer : creates
+  XOConsoleUI ..> XOMinimaxPlayer : creates
+  XOConsoleUI ..> Player : creates (human)
+  XOMinimaxPlayer ..> Board : clone(), update_board(),\nundo_move(), get_valid_moves()
+}
+
+package "Two ways to run XO" {
+
+  class "main.cpp (console)" as MainCpp <<entry>> {
+    +play_xo()
+    +main()
+  }
+
+  class "XO-Windows.cpp (Win32 GUI)" as WinCpp <<entry>> {
+    -g_cells : HWND[3][3]
+    -g_statusText : HWND
+    -g_bigFont : HFONT
+    -g_game : unique_ptr<GameEngine<char>>
+    +UpdateScreen(hwnd)
+    +StartGame(hwnd, vsAI)
+    +WindowProc(hwnd, msg, wParam, lParam)
+    +WinMain()
+  }
+  note bottom of WinCpp : Passes nullptr as UI.\nButton clicks call submit_move() and step_ai().
+
+  MainCpp ..> GameEngine : run()
+  MainCpp ..> XOBoard
+  MainCpp ..> XOConsoleUI
+
+  WinCpp ..> GameEngine : submit_move(), step_ai()
+  WinCpp ..> XOBoard
+  WinCpp ..> XOMinimaxPlayer
+  WinCpp ..> Player : creates (human)
+}
+@enduml
