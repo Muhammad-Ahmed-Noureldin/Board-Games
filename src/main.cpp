@@ -18,7 +18,18 @@
 #include <limits>
 #include <string>
 
+using namespace std;
+using namespace bgf;
 
 int main() {
 
+    auto board = make_shared<memoryBoard>();
+
+    auto ui = make_shared<memoryUI>();
+    auto players = ui->setup_players();
+
+    GameEngine<char> game(board, players, ui);
+    game.run();
+    ui->display_board_matrix(board->get_board_matrix());
+    
 }
