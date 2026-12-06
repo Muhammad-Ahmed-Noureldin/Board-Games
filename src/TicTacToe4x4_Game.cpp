@@ -1,3 +1,367 @@
 // Game 7
 // Author: Muhammad Ahmed Noureldin Abdelghany (ID: 20251324)
 #include "TicTacToe4x4_Game.h"
+
+FourByFourBoard::FourByFourBoard()
+    : Board<char>(4 , 4 , ' '){}
+
+
+bool FourByFourBoard:: update_board(const Move<char>& move){
+
+    int x = move.get_x();
+    int y = move.get_y();
+    int symbol= move.get_symbol();
+
+    if(!in_bounds(x , y)){
+        return false;
+    }
+
+    if(board[x][y] != blank){
+        return false;
+    }
+
+    board[x][y] = symbol;
+    n_moves++;
+    return true;
+}
+
+bool FourByFourBoard:: is_win(const Player<char>& player) const{
+
+
+for(int i = 0 ; i < 4 ; i++){
+    if(board[i][0] == player.get_symbol() && board[i][1] == player.get_symbol() && board[i][2] == player.get_symbol()){
+        return true;
+    }
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+i   |   X   |   X   |   X   |       |
+    ---------------------------------
+i   |       |       |       |       |
+    ---------------------------------
+i   |       |       |       |       |
+    ---------------------------------
+i   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+for(int i = 0 ; i < 4 ; i++){
+    if(board[i][1] == player.get_symbol() && board[i][2] == player.get_symbol() && board[i][3] == player.get_symbol()){
+        return true;
+    }
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+i   |       |   X   |   X   |   X   |
+    ---------------------------------
+i   |       |       |       |       |
+    ---------------------------------
+i   |       |       |       |       |
+    ---------------------------------
+i   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+for(int i = 0 ; i < 4 ; i++){
+    if(board[0][i] == player.get_symbol() && board[1][i] == player.get_symbol() && board[2][i] == player.get_symbol()){
+        return true;
+    }
+}
+
+/*
+        i       i       i       i
+    ---------------------------------
+0   |   X   |       |       |       |
+    ---------------------------------
+1   |   X   |       |       |       |
+    ---------------------------------
+2   |   X   |       |       |       |
+    ---------------------------------
+3   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+for(int i = 0 ; i < 4 ; i++){
+    if(board[1][i] == player.get_symbol() && board[2][i] == player.get_symbol() && board[3][i] == player.get_symbol()){
+        return true;
+    }
+}
+
+/*
+        i       i       i       i
+    ---------------------------------
+0   |       |       |       |       |
+    ---------------------------------
+1   |   X   |       |       |       |
+    ---------------------------------
+2   |   X   |       |       |       |
+    ---------------------------------
+3   |   X   |       |       |       |
+    ---------------------------------
+*/
+
+if(board[0][0] == player.get_symbol() && board[1][1] == player.get_symbol() && board[2][2] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |   X   |       |       |       |
+    ---------------------------------
+1   |       |   X   |       |       |
+    ---------------------------------
+2   |       |       |   X   |       |
+    ---------------------------------
+3   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+if(board[1][1] == player.get_symbol() && board[2][2] == player.get_symbol() && board[3][3] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |       |       |       |
+    ---------------------------------
+1   |       |   X   |       |       |
+    ---------------------------------
+2   |       |       |   X   |       |
+    ---------------------------------
+3   |       |       |       |   X   |
+    ---------------------------------
+*/
+
+
+
+if(board[0][1] == player.get_symbol() && board[1][2] == player.get_symbol() && board[2][3] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |   X   |       |       |
+    ---------------------------------
+1   |       |       |   X   |       |
+    ---------------------------------
+2   |       |       |       |   X   |
+    ---------------------------------
+3   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+if(board[1][0] == player.get_symbol() && board[2][1] == player.get_symbol() && board[3][2] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |       |       |       |
+    ---------------------------------
+1   |   X   |       |       |       |
+    ---------------------------------
+2   |       |   X   |       |       |
+    ---------------------------------
+3   |       |       |   X   |       |
+    ---------------------------------
+*/
+
+
+
+// ---------- Anti-diagonals (top-right to bottom-left) ----------
+
+if(board[0][3] == player.get_symbol() && board[1][2] == player.get_symbol() && board[2][1] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |       |       |   X   |
+    ---------------------------------
+1   |       |       |   X   |       |
+    ---------------------------------
+2   |       |   X   |       |       |
+    ---------------------------------
+3   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+if(board[1][2] == player.get_symbol() && board[2][1] == player.get_symbol() && board[3][0] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |       |       |       |
+    ---------------------------------
+1   |       |       |   X   |       |
+    ---------------------------------
+2   |       |   X   |       |       |
+    ---------------------------------
+3   |   X   |       |       |       |
+    ---------------------------------
+*/
+
+
+
+if(board[0][2] == player.get_symbol() && board[1][1] == player.get_symbol() && board[2][0] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |       |   X   |       |
+    ---------------------------------
+1   |       |   X   |       |       |
+    ---------------------------------
+2   |   X   |       |       |       |
+    ---------------------------------
+3   |       |       |       |       |
+    ---------------------------------
+*/
+
+
+
+if(board[1][3] == player.get_symbol() && board[2][2] == player.get_symbol() && board[3][1] == player.get_symbol()){
+    return true;
+}
+
+/*
+        0       1       2       3
+    ---------------------------------
+0   |       |       |       |       |
+    ---------------------------------
+1   |       |       |       |   X   |
+    ---------------------------------
+2   |       |       |   X   |       |
+    ---------------------------------
+3   |       |   X   |       |       |
+    ---------------------------------
+*/
+
+return false;
+}
+
+bool FourByFourBoard :: is_draw(const Player<char>& player) const{
+    if(!is_win(player) && n_moves == rows * columns){
+        return true;
+    }
+    return false;
+}
+
+vector<Move<char>> FourByFourBoard:: get_valid_moves(char symbol) const{
+
+
+    vector <Move<char>> validMoves;
+    validMoves.reserve(9 - n_moves);
+
+    for(int i = 0 ; i < rows ; i++){
+        for(int j = 0 ; j < columns ; j++){
+            if(board[i][j] == ' '){
+                validMoves.emplace_back(i, j, symbol);
+            }
+        }
+    }
+
+    return validMoves;
+
+}
+
+FourByFourUI:: FourByFourUI()
+    : ConsoleUI<char>(4){}
+
+
+array<shared_ptr<Player<char>>, 2>  FourByFourUI::setup_players(){
+
+    cout << endl;
+    cout << "1. Human VS Human" << endl;
+    cout << "2. Human VS Random Computer" << endl << endl;
+    cout << "Enter your choice (1 or 2): ";
+
+
+    string choice;
+    cin >> choice;
+
+
+    while (  choice != "1" && choice != "2") {
+         cout << "Invalid choice. Please enter 1 or 2: ";
+       
+        cin >> choice;
+
+       
+       
+    }
+
+
+    if (choice == "1"){
+
+        string name1, name2;
+        cout << endl ;
+        cout << "Enter name for Player X: " ;
+        getline(cin >> ws, name1);
+
+        cout << "Enter name for Player O: ";
+        getline(cin >> ws, name2);
+
+
+
+        name1 += " (X)";
+        name2 += " (O)";
+
+
+        
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN);
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
+
+        return {player1, player2};
+
+    }
+    else if (choice == "2"){
+
+        string name ;
+        cout << endl;
+        cout << "Enter name for Player X: ";
+        getline(cin >> ws, name);
+
+        name += " (X)";
+
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name, 'X', PlayerType::HUMAN);
+        shared_ptr<RandomPlayer<char>> player2 = make_shared<RandomPlayer<char>>("Random Computer", 'O');
+
+        return {player1, player2};
+    }
+
+
+}
+
+optional<Move<char>>  FourByFourUI::get_human_move(const Player<char>& player){
+
+    int x, y;
+    cout << player.get_name() << "'s turn. Enter row and column (0-based index) (row , column): ";
+    cin >> x >> y;
+    return Move<char>(x, y, player.get_symbol());
+
+}

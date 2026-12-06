@@ -26,7 +26,8 @@ int main() {
     cout << "Welcome to our Board Games Project !!!" << endl;
     cout << "The Available Games Are :" << endl << endl;
 
-    cout << "1. Memory Tic Tac Toe" <<endl << endl;
+    cout << "1. Memory Tic Tac Toe" <<endl ;
+    cout << "2. 4x4 Tic Tac Toe"<< endl << endl ;
 
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
@@ -34,8 +35,8 @@ int main() {
     cin >> Game ;
 
     /////////////////////////////////////////////////////////////////////////
-    // to add more games to the menu please add --> " || Game != X " <-- to this while loop
-    while(Game != "1"){
+    // to add more games to the menu please add --> " && Game != X " <-- to this while loop
+    while(Game != "1" && Game != "2" ){
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
         cin >> Game;
     }
@@ -54,5 +55,20 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
         ui->display_board_matrix(board->get_board_matrix());
+    }
+    else if(Game == "2"){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To 4x4 Tic Tac Toe !!!" << endl;
+
+        auto board = make_shared<FourByFourBoard>();
+
+        auto ui = make_shared<FourByFourUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+        
     }
 }
