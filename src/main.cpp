@@ -23,13 +23,36 @@ using namespace bgf;
 
 int main() {
 
-    auto board = make_shared<memoryBoard>();
+    cout << "Welcome to our Board Games Project !!!" << endl;
+    cout << "The Available Games Are :" << endl << endl;
 
-    auto ui = make_shared<memoryUI>();
-    auto players = ui->setup_players();
+    cout << "1. Memory Tic Tac Toe" <<endl << endl;
 
-    GameEngine<char> game(board, players, ui);
-    game.run();
-    ui->display_board_matrix(board->get_board_matrix());
-    
+    cout << "Enter The Number Of The Game You Wish To Play : ";
+
+    int Game ;
+    cin >> Game ;
+
+    /////////////////////////////////////////////////////////////////////////
+    // to add more games to the menu please add --> " || Game != X " <-- to this while loop
+    while(Game != 1){
+        cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
+        cin >> Game;
+    }
+
+    if(Game == 1){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Memory Tic Tac Toe !!!" << endl;
+
+        auto board = make_shared<memoryBoard>();
+
+        auto ui = make_shared<memoryUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+        ui->display_board_matrix(board->get_board_matrix());
+    }
 }

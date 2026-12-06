@@ -23,7 +23,7 @@ class memoryBoard : public Board<char> {
     bool is_draw(const Player<char>& player) const override;
  
      vector<vector<char>> get_display_matrix() const override ;
-
+     std::vector<Move<char>> get_valid_moves(char symbol) const ;
 
 };
 

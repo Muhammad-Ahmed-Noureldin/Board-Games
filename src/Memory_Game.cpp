@@ -54,6 +54,7 @@ bool memoryBoard::is_win(const Player<char>& player) const {
 }
 
 
+
 bool memoryBoard::is_draw(const Player<char>& player) const {
     if( n_moves >= rows * columns && !is_win(player)) {
         return true;
@@ -74,22 +75,86 @@ vector<vector<char>> memoryBoard::get_display_matrix() const {
 
     return display_matrix;
 }
+
+vector<Move<char>> memoryBoard:: get_valid_moves(char symbol) const{
+
+
+    vector <Move<char>> validMoves;
+    validMoves.reserve(9 - n_moves);
+
+    for(int i = 0 ; i < rows ; i++){
+        for(int j = 0 ; j < columns ; j++){
+            if(board[i][j] == ' '){
+                validMoves.emplace_back(i, j, symbol);
+            }
+        }
+    }
+
+    return validMoves;
+
+}
 memoryUI::memoryUI() : ConsoleUI<char>(3) {}
 
 array<shared_ptr<Player<char>>, 2>  memoryUI::setup_players(){
-    string name1, name2;
-    cout << "Enter name for Player X: ";
-    getline(cin, name1);
-    cout << "Enter name for Player O: ";
-    getline(cin, name2);
 
-    name1 += " (X)";
-    name2 += " (O)";
+    cout << endl;
+    cout << "1. Human VS Human" << endl;
+    cout << "2. Human VS Random Computer" << endl << endl;
+    cout << "Enter your choice (1 or 2): ";
 
-    shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN);
-    shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
 
-    return {player1, player2};
+    int choice;
+    cin >> choice;
+
+
+    while (choice != 1 && choice != 2) {
+        cout << "Invalid choice. Please enter 1 or 2: ";
+        cin >> choice;
+    }
+
+
+    if (choice == 1){
+
+        string name1, name2;
+        cout << endl ;
+        cout << "Enter name for Player X: " ;
+        getline(cin >> ws, name1);
+
+        cout << "Enter name for Player O: ";
+        getline(cin >> ws, name2);
+
+        // Nabil -> name1
+        // Muhammad -> name2
+
+        name1 += " (X)";
+        name2 += " (O)";
+
+        // Nabil -> Nabil (X)
+        // Muhammad -> Muhammad (O)
+
+        
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name1, 'X', PlayerType::HUMAN);
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name2, 'O', PlayerType::HUMAN);
+
+        return {player1, player2};
+
+    }
+    else if (choice == 2){
+
+        string name ;
+        cout << endl;
+        cout << "Enter name for Player X: ";
+        getline(cin >> ws, name);
+
+        name += " (X)";
+
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name, 'X', PlayerType::HUMAN);
+        shared_ptr<RandomPlayer<char>> player2 = make_shared<RandomPlayer<char>>("Random Computer", 'O');
+
+        return {player1, player2};
+    }
+
+
 }
 
 optional<Move<char>>  memoryUI::get_human_move(const Player<char>& player){
