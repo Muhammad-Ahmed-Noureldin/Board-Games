@@ -30,17 +30,17 @@ int main() {
 
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
-    int Game ;
+    string Game ;
     cin >> Game ;
 
     /////////////////////////////////////////////////////////////////////////
     // to add more games to the menu please add --> " || Game != X " <-- to this while loop
-    while(Game != 1){
+    while(Game != "1"){
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
         cin >> Game;
     }
 
-    if(Game == 1){
+    if(Game == "1"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;

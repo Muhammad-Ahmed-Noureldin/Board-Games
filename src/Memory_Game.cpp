@@ -95,6 +95,7 @@ vector<Move<char>> memoryBoard:: get_valid_moves(char symbol) const{
 }
 memoryUI::memoryUI() : ConsoleUI<char>(3) {}
 
+
 array<shared_ptr<Player<char>>, 2>  memoryUI::setup_players(){
 
     cout << endl;
@@ -103,17 +104,21 @@ array<shared_ptr<Player<char>>, 2>  memoryUI::setup_players(){
     cout << "Enter your choice (1 or 2): ";
 
 
-    int choice;
+    string choice;
     cin >> choice;
 
 
-    while (choice != 1 && choice != 2) {
-        cout << "Invalid choice. Please enter 1 or 2: ";
+    while (  choice != "1" && choice != "2") {
+         cout << "Invalid choice. Please enter 1 or 2: ";
+       
         cin >> choice;
+
+       
+       
     }
 
 
-    if (choice == 1){
+    if (choice == "1"){
 
         string name1, name2;
         cout << endl ;
@@ -139,7 +144,7 @@ array<shared_ptr<Player<char>>, 2>  memoryUI::setup_players(){
         return {player1, player2};
 
     }
-    else if (choice == 2){
+    else if (choice == "2"){
 
         string name ;
         cout << endl;
