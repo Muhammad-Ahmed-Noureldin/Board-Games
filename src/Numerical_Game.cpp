@@ -9,7 +9,7 @@ bool Numerical_Board::update_board(const Move<int>& move)
     int x = move.get_x();
     int y = move.get_y();
     int sympol= move.get_symbol();
-    if(!in_bounds(x,y) || board[x][y]!=Blank){
+    if(!in_bounds(x,y) || board[x][y]!=Blank || !freq.insert(sympol).second){
         return false;
     }
     else board[x][y]=sympol;
@@ -53,7 +53,6 @@ bool Numerical_Board::is_draw(const Player<int>& player) const{
 unique_ptr<Board<int>> Numerical_Board::clone() const{
     return make_unique<Numerical_Board>(*this);
 }
-
 vector<Move<int>> Numerical_Board::get_valid_moves(int symbol) const{
     vector<Move<int>> moves;
     moves.reserve(9-n_moves);
@@ -92,7 +91,7 @@ array<std::shared_ptr<Player<int>>, 2>  Numerical_ConsoleUI::setup_players()
             case 1:
             return make_shared<Player<int>>(name,symbol,PlayerType::HUMAN);
             case 2:
-            return make_shared<RandomPlayer<int>>(name,symbol);
+            return make_shared<Numerical_RandomPlayer>(name,symbol);
             default:
             return make_shared<Player<int>>(name,symbol,PlayerType::HUMAN);
         }
@@ -138,6 +137,76 @@ optional<Move<int>>Numerical_ConsoleUI::get_human_move(const Player<int>& player
         break;
     }
     return Move<int>(x,y,value);
+}
+
+//-------------------------Numerical RandomPlayer-------------------------
+Numerical_RandomPlayer::Numerical_RandomPlayer(string n, int symbol)
+: RandomPlayer<int>(n, symbol) {}
+
+optional<Move<int>> Numerical_RandomPlayer::choose_move()
+{
+            const Board<int>* board = this->get_board_ptr();
+        if (!board) return nullopt;
+
+    if(symbol==1)
+    {
+        vector<pair<int, int>> empty_cells;
+        for (int i = 0; i < board->get_rows(); ++i) {
+            for (int j = 0; j < board->get_columns(); ++j) {
+                if (board->get_cell(i, j) == 0) {
+                    empty_cells.emplace_back(i, j);
+                }
+            }
+        }
+
+        if (empty_cells.empty() || Odd.empty()) {
+            return nullopt;
+        }
+
+    
+        uniform_int_distribution<size_t> odd_dist(0, Odd.size() - 1);
+        size_t odd_idx = odd_dist(random);
+        int chosen_num = Odd[odd_idx];
+
+    
+        is_used.push_back(chosen_num);
+        Odd.erase(Odd.begin() + odd_idx);
+  
+        uniform_int_distribution<size_t> cell_dist(0, empty_cells.size() - 1);
+        auto [x, y] = empty_cells[cell_dist(random)];
+
+        return Move<int>(x, y, chosen_num);
+    }
+ 
+    else if(symbol==2)
+    {
+    vector<pair<int, int>> empty_cells;
+        for (int i = 0; i < board->get_rows(); ++i) {
+            for (int j = 0; j < board->get_columns(); ++j) {
+                if (board->get_cell(i, j) == 0) {
+                    empty_cells.emplace_back(i, j);
+                }
+            }
+        }
+
+        if (empty_cells.empty() || Even.empty()) {
+            return nullopt;
+        }
+
+    
+        uniform_int_distribution<size_t> even_dist(0, Even.size() - 1);
+        size_t even_idx = even_dist(random);
+        int chosen_num = Even[even_idx];
+
+    
+        is_used.push_back(chosen_num);
+        Even.erase(Even.begin() + even_idx);
+  
+        uniform_int_distribution<size_t> cell_dist(0, empty_cells.size() - 1);
+        auto [x, y] = empty_cells[cell_dist(random)];
+
+        return Move<int>(x, y, chosen_num);
+    }
 }
 
 

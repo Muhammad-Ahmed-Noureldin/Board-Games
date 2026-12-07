@@ -75,7 +75,7 @@ int main() {
     else if(Game=="3")
     {
         cout << endl;
-        cout << "==============Welcome To Numerical Tic-Tac-Toe !!!==============" << endl;
+        cout << "==============Welcome To Numerical Tic-Tac-Toe !!!==============" << endl << endl;
         
         auto board = make_shared<Numerical_Board>();
         auto ui=make_shared<Numerical_ConsoleUI>();
