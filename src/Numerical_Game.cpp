@@ -70,6 +70,75 @@ vector<Move<int>> Numerical_Board::get_valid_moves(int symbol) const{
     return moves;
 }
 
+//-------------------------Numerical ConsoleUI---------------------------------
+array<std::shared_ptr<Player<int>>, 2>  Numerical_ConsoleUI::setup_players()
+{
+    auto create_Player=[this](const string& label ,int symbol)-> shared_ptr<Player<int>> 
+    {
+        string name= this->prompt_player_name(label);// wait
+        int choice=1;
+        std::cout << "Choose " << label << " type:\n"
+            << "1. Human\n"
+            << "2. Random Computer\n";
+        while(!(cin >> choice) || choice>2 || choice<1)
+        {
+            cin.clear();
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            cout << "Invalid!!!\n";
+            cout << "Enter 1 or 2 : ";
+        }
+        switch(choice)
+        {
+            case 1:
+            return make_shared<Player<int>>(name,symbol,PlayerType::HUMAN);
+            case 2:
+            return make_shared<RandomPlayer<int>>(name,symbol);
+            default:
+            return make_shared<Player<int>>(name,symbol,PlayerType::HUMAN);
+        }
+    };
+    return {create_Player("Player 1",1),create_Player("Player 2",2)};
+}
+
+optional<Move<int>>Numerical_ConsoleUI::get_human_move(const Player<int>& player)
+{
+    int x,y; 
+    cout << player.get_name() << " Enter x,y (0,2) : ";
+    int value;
+    while(!(cin >> x >> y) || x>2 || x<0 || y>2 || y<0)
+    {
+        cin.clear();
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        cout << "Invalid input. Please enter two numbers between 0 and 2: ";
+    }
+    cout<< '\n';
+    switch (player.get_symbol())
+    {
+    case 1:
+        cout << "Enter a odd number form 1 and 9 : ";
+        while(!(cin >> value) || value%2==0 || value>9 || value<1)
+        {
+            cin.clear();
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            cout << "Invalid!!!\n";
+            cout << "Enter a odd number form 1 and 9 : ";
+            cout << '\n';
+        }
+        break;
+    case 2:
+        cout << "Enter a even number form 2 and 8 : ";
+        while(!(cin >> value) || value%2!=0 || value>8 || value<2)
+        {
+            cin.clear();
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            cout << "Invalid!!!\n";
+            cout << "Enter a even number form 2 and 8 : ";
+            cout << '\n';
+        }
+        break;
+    }
+    return Move<int>(x,y,value);
+}
 
 
 

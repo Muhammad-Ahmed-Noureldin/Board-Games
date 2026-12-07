@@ -27,8 +27,9 @@ int main() {
     cout << "The Available Games Are :" << endl << endl;
 
     cout << "1. Memory Tic Tac Toe" <<endl ;
-    cout << "2. 4x4 Tic Tac Toe"<< endl << endl ;
-
+    cout << "2. 4x4 Tic Tac Toe"<< endl ;
+    cout << "3. Numerical Tic-Tac-Toe"<< endl;
+    cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
@@ -36,7 +37,7 @@ int main() {
 
     /////////////////////////////////////////////////////////////////////////
     // to add more games to the menu please add --> " && Game != X " <-- to this while loop
-    while(Game != "1" && Game != "2" ){
+    while(Game != "1" && Game != "2" && Game!="3"){
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
         cin >> Game;
     }
@@ -70,5 +71,18 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
         
+    }
+    else if(Game=="3")
+    {
+        cout << endl;
+        cout << "==============Welcome To Numerical Tic-Tac-Toe !!!==============" << endl;
+        
+        auto board = make_shared<Numerical_Board>();
+        auto ui=make_shared<Numerical_ConsoleUI>();
+        auto players = ui->setup_players();
+        GameEngine<int>game(board, players, ui);
+        game.run();
+
+
     }
 }

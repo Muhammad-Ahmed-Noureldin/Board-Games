@@ -19,3 +19,22 @@ class Numerical_Board : public Board<int>
     vector<Move<int>> get_valid_moves(int symbol) const override; // done
 };
 
+//-------------------------Numerical ConsoleUI---------------------------------
+
+class Numerical_ConsoleUI : public ConsoleUI<int>
+{
+    public:
+    array<std::shared_ptr<Player<int>>, 2> setup_players() override;
+
+    optional<Move<int>> get_human_move(const Player<int>& player) override;
+
+
+};
+//-------------------------Numerical RandomPlayer-------------------------
+class Numerical_RandomPlayer : public RandomPlayer<int>
+{
+    
+
+};
+
+
