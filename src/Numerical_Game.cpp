@@ -102,7 +102,7 @@ array<std::shared_ptr<Player<int>>, 2>  Numerical_ConsoleUI::setup_players()
 optional<Move<int>>Numerical_ConsoleUI::get_human_move(const Player<int>& player)
 {
     int x,y; 
-    cout << player.get_name() << " Enter x,y (0,2) : ";
+     cout << player.get_name() << "'s turn. Enter row and column (0-based index) (row , column): ";
     int value;
     while(!(cin >> x >> y) || x>2 || x<0 || y>2 || y<0)
     {
@@ -114,24 +114,23 @@ optional<Move<int>>Numerical_ConsoleUI::get_human_move(const Player<int>& player
     switch (player.get_symbol())
     {
     case 1:
-        cout << "Enter a odd number form 1 and 9 : ";
+        cout << "Enter an odd number from 1 and 9 : ";
         while(!(cin >> value) || value%2==0 || value>9 || value<1)
         {
             cin.clear();
             cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             cout << "Invalid!!!\n";
-            cout << "Enter a odd number form 1 and 9 : ";
-            cout << '\n';
+            cout << "Enter a odd number from 1 and 9 : ";
         }
         break;
     case 2:
-        cout << "Enter a even number form 2 and 8 : ";
+        cout << "Enter a even number from 2 and 8 : ";
         while(!(cin >> value) || value%2!=0 || value>8 || value<2)
         {
             cin.clear();
             cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             cout << "Invalid!!!\n";
-            cout << "Enter a even number form 2 and 8 : ";
+            cout << "Enter a even number from 2 and 8 : ";
             cout << '\n';
         }
         break;
