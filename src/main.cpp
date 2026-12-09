@@ -29,6 +29,7 @@ int main() {
     cout << "1. Memory Tic Tac Toe" <<endl ;
     cout << "2. 4x4 Tic Tac Toe"<< endl ;
     cout << "3. Numerical Tic-Tac-Toe"<< endl;
+    cout << "4. Misere Tic Tac Toe" << endl ;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
@@ -37,7 +38,7 @@ int main() {
 
     /////////////////////////////////////////////////////////////////////////
     // to add more games to the menu please add --> " && Game != X " <-- to this while loop
-    while(Game != "1" && Game != "2" && Game!="3"){
+    while(Game != "1" && Game != "2" && Game!="3" && Game != "4"){
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
         cin >> Game;
     }
@@ -84,5 +85,19 @@ int main() {
         game.run();
 
 
+    }
+    if(Game == "4"){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Misere Tic Tac Toe !!!" << endl;
+
+        auto board = make_shared<misereBoard>();
+
+        auto ui = make_shared<misereUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
     }
 }
