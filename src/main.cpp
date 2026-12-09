@@ -17,6 +17,7 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <cmath>
 
 using namespace std;
 using namespace bgf;
@@ -68,7 +69,7 @@ int main() {
 
         auto ui = make_shared<FourByFourUI>();
         auto players = ui->setup_players();
-
+        
         GameEngine<char> game(board, players, ui);
         game.run();
         

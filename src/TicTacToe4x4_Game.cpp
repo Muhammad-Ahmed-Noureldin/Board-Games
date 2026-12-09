@@ -3,7 +3,18 @@
 #include "TicTacToe4x4_Game.h"
 
 FourByFourBoard::FourByFourBoard()
-    : Board<char>(4 , 4 , ' '){}
+    : Board<char>(4 , 4 , ' '){
+
+        board[0][0] = 'O';
+        board[0][1] = 'X';
+        board[0][2] = 'O';
+        board[0][3] = 'X';
+        board[3][0] = 'X';
+        board[3][1] = 'O';
+        board[3][2] = 'X';
+        board[3][3] = 'O'; 
+
+    }
 
 
 bool FourByFourBoard:: update_board(const Move<char>& move){
@@ -11,6 +22,8 @@ bool FourByFourBoard:: update_board(const Move<char>& move){
     int x = move.get_x();
     int y = move.get_y();
     int symbol= move.get_symbol();
+    auto originX = move.get_from_x();
+    auto originY = move.get_from_y();
 
     if(!in_bounds(x , y)){
         return false;
@@ -20,7 +33,28 @@ bool FourByFourBoard:: update_board(const Move<char>& move){
         return false;
     }
 
-    board[x][y] = symbol;
+    if(!originX  || !originY ){
+        return false;
+    }
+
+    if(!in_bounds(*originX , *originY)){
+        return false;
+    }
+
+    if(board[*originX][*originY] == blank){
+        return false;
+    }
+
+    if(board[*originX][*originY] != move.get_symbol()){
+        return false;
+    }
+
+    if( abs(x - *originX) + abs( y - *originY) != 1){
+        return false;
+    }
+
+    board[x][y] = move.get_symbol();
+    board[*originX][*originY] = blank;
     n_moves++;
     return true;
 }
@@ -186,8 +220,6 @@ if(board[1][0] == player.get_symbol() && board[2][1] == player.get_symbol() && b
 
 
 
-// ---------- Anti-diagonals (top-right to bottom-left) ----------
-
 if(board[0][3] == player.get_symbol() && board[1][2] == player.get_symbol() && board[2][1] == player.get_symbol()){
     return true;
 }
@@ -266,22 +298,47 @@ return false;
 }
 
 bool FourByFourBoard :: is_draw(const Player<char>& player) const{
-    if(!is_win(player) && n_moves == rows * columns){
-        return true;
+
+    
+    char nextSymbol = ' ';
+
+    if(player.get_symbol()=='X'){
+        nextSymbol = 'O';
     }
-    return false;
+    else{
+        nextSymbol = 'X';
+    }
+    return get_valid_moves(nextSymbol).empty(); // if the next player has no legal moves then it is a draw
 }
 
 vector<Move<char>> FourByFourBoard:: get_valid_moves(char symbol) const{
 
 
     vector <Move<char>> validMoves;
-    validMoves.reserve(9 - n_moves);
 
-    for(int i = 0 ; i < rows ; i++){
-        for(int j = 0 ; j < columns ; j++){
-            if(board[i][j] == ' '){
-                validMoves.emplace_back(i, j, symbol);
+
+    for(int x = 0 ; x < 4 ; x++){
+        for(int y = 0; y < 4 ; y++){
+            if(board[x][y] == symbol ){
+                int upX , downX , rightY , leftY ;
+
+                upX = x+1 ;
+                downX = x-1;
+                rightY = y + 1;
+                leftY = y - 1;
+
+                if(in_bounds(upX , y) && board[upX][y] == blank){
+                    validMoves.emplace_back(upX , y , symbol , x , y);
+                }
+                if(in_bounds(downX , y) && board[downX][y] == blank){
+                    validMoves.emplace_back(downX , y , symbol , x , y);
+                }
+                if(in_bounds(x , rightY) && board[x][rightY] == blank){
+                    validMoves.emplace_back(x , rightY , symbol , x , y);
+                }
+                if(in_bounds(x , leftY) && board[x][leftY] == blank){
+                    validMoves.emplace_back(x , leftY , symbol , x , y);
+                }
             }
         }
     }
@@ -359,9 +416,14 @@ array<shared_ptr<Player<char>>, 2>  FourByFourUI::setup_players(){
 
 optional<Move<char>>  FourByFourUI::get_human_move(const Player<char>& player){
 
-    int x, y;
-    cout << player.get_name() << "'s turn. Enter row and column (0-based index) (row , column): ";
-    cin >> x >> y;
-    return Move<char>(x, y, player.get_symbol());
+    int originX, originY;
+    cout << player.get_name() << "'s turn. Enter row and column (0-based index) (row , column) Of The Symbol You Want To Move : ";
+    cin >> originX >> originY;
+
+    cout << endl;
+    cout << "Enter The Cell You Want To Move Your Symbol To (0-based index) (row , column): ";
+    int x , y ;
+    cin >> x >> y ;
+    return Move<char>(x, y, player.get_symbol(),originX, originY);
 
 }
