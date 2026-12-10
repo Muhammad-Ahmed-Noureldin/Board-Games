@@ -31,12 +31,13 @@ int main() {
     cout << "4. Misere Tic Tac Toe" << endl ;
     cout << "5. Pyramid Tic Tac Toe" << endl;
     cout << "6. Word Tic-tac-toe" << endl;
+    cout << "7. SUS Tic-tac-toe" << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
     //___________________________________________________________________________________________
-    while( !(cin >> Game)||Game[0]-'0'>6 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
+    while( !(cin >> Game)||Game[0]-'0'>7 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
@@ -127,4 +128,20 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
     }
+    else if(Game =="7"){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To SUS Tic-tac-toe !!!" << endl<< endl;
+
+        auto board = make_shared<SUSBoard>();
+        auto ui = make_shared<SUSConsoleUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+
+    }
+
+
 }
