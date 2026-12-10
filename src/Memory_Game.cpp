@@ -98,18 +98,21 @@ memoryUI::memoryUI() : ConsoleUI<char>(3) {}
 
 array<shared_ptr<Player<char>>, 2>  memoryUI::setup_players(){
 
-    cout << endl;
+  cout << endl;
     cout << "1. Human VS Human" << endl;
-    cout << "2. Human VS Random Computer" << endl << endl;
-    cout << "Enter your choice (1 or 2): ";
+    cout << "2. Human VS Random Computer" << endl;
+    cout << "3. Random Computer VS Human" << endl;
+    cout << "4. Random Computer VS Random Computer"<< endl;
+    cout << endl;
+    cout << "Enter your choice (1 to 4): ";
 
 
     string choice;
     cin >> choice;
 
 
-    while (  choice != "1" && choice != "2") {
-         cout << "Invalid choice. Please enter 1 or 2: ";
+    while (  choice != "1" && choice != "2" && choice != "3" && choice != "4") {
+         cout << "Invalid choice. Please enter a number from 1 to 4: ";
        
         cin >> choice;
 
@@ -158,6 +161,30 @@ array<shared_ptr<Player<char>>, 2>  memoryUI::setup_players(){
 
         return {player1, player2};
     }
+    else if (choice == "3"){
+
+        string name ;
+        cout << endl;
+        cout << "Enter name for Player O: ";
+        getline(cin >> ws, name);
+
+        name += " (O)";
+
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name, 'O', PlayerType::HUMAN);
+        shared_ptr<RandomPlayer<char>> player1 = make_shared<RandomPlayer<char>>("Random Computer", 'X');
+
+        return {player1, player2};
+    }
+        else if (choice == "4"){
+
+
+
+        shared_ptr<RandomPlayer<char>> player1 = make_shared<RandomPlayer<char>>("Random Computer (X)", 'X');
+        shared_ptr<RandomPlayer<char>> player2 = make_shared<RandomPlayer<char>>("Random Computer (O)", 'O');
+
+        return {player1, player2};
+    }
+
 
 
 }
