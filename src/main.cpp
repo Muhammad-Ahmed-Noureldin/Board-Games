@@ -30,17 +30,16 @@ int main() {
     cout << "3. Numerical Tic-Tac-Toe"<< endl;
     cout << "4. Misere Tic Tac Toe" << endl ;
     cout << "5. Pyramid Tic Tac Toe" << endl;
+    cout << "6. Word Tic-tac-toe" << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
-    cin >> Game ;
-
-    /////////////////////////////////////////////////////////////////////////
-    // to add more games to the menu please add --> " && Game != X " <-- to this while loop
-    while(Game != "1" && Game != "2" && Game!="3" && Game != "4" && Game != "5"){
+    //___________________________________________________________________________________________
+    while( !(cin >> Game)||Game[0]-'0'>6 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
+        cin.clear();
+        cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
-        cin >> Game;
     }
 
     if(Game == "1"){
@@ -86,7 +85,7 @@ int main() {
 
 
     }
-    if(Game == "4"){
+    else if(Game == "4"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -114,5 +113,18 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
 
+    }
+    else if(Game =="6")
+    {
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Word Tic-tac-toe !!!" << endl<< endl;
+
+        auto board = make_shared<Word_Board>();
+        auto ui = make_shared<Word_ConsoleUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
     }
 }
