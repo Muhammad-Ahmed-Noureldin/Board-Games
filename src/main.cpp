@@ -29,6 +29,7 @@ int main() {
     cout << "2. 4x4 Tic Tac Toe"<< endl ;
     cout << "3. Numerical Tic-Tac-Toe"<< endl;
     cout << "4. Misere Tic Tac Toe" << endl ;
+    cout << "5. Pyramid Tic Tac Toe" << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
@@ -37,7 +38,7 @@ int main() {
 
     /////////////////////////////////////////////////////////////////////////
     // to add more games to the menu please add --> " && Game != X " <-- to this while loop
-    while(Game != "1" && Game != "2" && Game!="3" && Game != "4"){
+    while(Game != "1" && Game != "2" && Game!="3" && Game != "4" && Game != "5"){
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
         cin >> Game;
     }
@@ -98,5 +99,20 @@ int main() {
 
         GameEngine<char> game(board, players, ui);
         game.run();
+    }
+    else if(Game == "5"){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Pyramid Tic Tac Toe !!!" << endl;
+
+        auto board = make_shared<pyramidBoard>();
+
+        auto ui = make_shared<pyramidUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+
     }
 }
