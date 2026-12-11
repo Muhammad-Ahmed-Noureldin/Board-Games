@@ -32,12 +32,13 @@ int main() {
     cout << "5. Pyramid Tic Tac Toe" << endl;
     cout << "6. Word Tic-tac-toe" << endl;
     cout << "7. SUS Tic-tac-toe" << endl;
+    cout << "8. Infinity Tic-tac-toe" << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
     //___________________________________________________________________________________________
-    while( !(cin >> Game)||Game[0]-'0'>7 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
+    while( !(cin >> Game)||Game[0]-'0'>8 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
@@ -142,6 +143,19 @@ int main() {
         game.run();
 
     }
+    else if(Game =="8"){
 
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Infinity Tic-tac-toe !!!" << endl<< endl;
+
+        auto board = make_shared<infinityBoard>();
+        auto ui = make_shared<infinityUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+
+    }
 
 }
