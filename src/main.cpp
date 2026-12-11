@@ -33,12 +33,13 @@ int main() {
     cout << "6. Word Tic-tac-toe" << endl;
     cout << "7. SUS Tic-tac-toe" << endl;
     cout << "8. Infinity Tic-tac-toe" << endl;
+    cout << "9. Diamond Tic-tac-toe" << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
     //___________________________________________________________________________________________
-    while( !(cin >> Game)||Game[0]-'0'>8 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
+    while( !(cin >> Game)||Game[0]-'0'>9 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
@@ -141,7 +142,6 @@ int main() {
 
         GameEngine<char> game(board, players, ui);
         game.run();
-
     }
     else if(Game =="8"){
 
@@ -155,7 +155,18 @@ int main() {
 
         GameEngine<char> game(board, players, ui);
         game.run();
-
     }
+    else if(Game =="9"){
 
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Diamond Tic-tac-toe !!!" << endl<< endl;
+
+        auto board = make_shared<DiamondBoard>();
+        auto ui = make_shared<DiamondUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+    }
 }

@@ -180,33 +180,96 @@ optional<Move<char>> SUSAIPlayer::choose_move() {
 SUSConsoleUI::SUSConsoleUI() : ConsoleUI<char>(3) {}
  
 array<shared_ptr<Player<char>>, 2> SUSConsoleUI::setup_players() {
-    auto create_player = [this](const string& label, char symbol) -> shared_ptr<Player<char>> {
-        string name = prompt_player_name(label);
-        PlayerType type = prompt_player_type(label);
- 
-        switch (type) {
-        case PlayerType::RANDOM:
-            return make_shared<RandomPlayer<char>>(name, symbol);
- 
-        case PlayerType::AI:
-            return make_shared<SUSAIPlayer>(name, symbol);
- 
-        case PlayerType::HUMAN:
-        default:
-            return make_shared<Player<char>>(name, symbol, PlayerType::HUMAN);
-        }
-    };
- 
-    return {
-        create_player("Player 1", 'S'),
-        create_player("Player 2", 'U')
-    };
+     cout << endl;
+    cout << "1. Human VS Human" << endl;
+    cout << "2. Human VS Random Computer" << endl;
+    cout << "3. Random Computer VS Human" << endl;
+    cout << "4. Random Computer VS Random Computer"<< endl;
+    cout << endl;
+    cout << "Enter your choice (1 to 4): ";
+
+
+    string choice;
+    cin >> choice;
+
+
+    while (  choice != "1" && choice != "2" && choice != "3" && choice != "4") {
+         cout << "Invalid choice. Please enter a number from 1 to 4: ";
+       
+        cin >> choice;
+
+       
+       
+    }
+
+
+    if (choice == "1"){
+
+        string name1, name2;
+        cout << endl ;
+        cout << "Enter name for Player S: " ;
+        getline(cin >> ws, name1);
+
+        cout << "Enter name for Player U: ";
+        getline(cin >> ws, name2);
+
+        
+
+        name1 += " (S)";
+        name2 += " (U)";
+
+        
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name1, 'S', PlayerType::HUMAN);
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name2, 'U', PlayerType::HUMAN);
+
+        return {player1, player2};
+
+    }
+    else if (choice == "2"){
+
+        string name ;
+        cout << endl;
+        cout << "Enter name for Player S: ";
+        getline(cin >> ws, name);
+
+        name += " (S)";
+
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name, 'S', PlayerType::HUMAN);
+        shared_ptr<RandomPlayer<char>> player2 = make_shared<RandomPlayer<char>>("Random Computer", 'U');
+
+        return {player1, player2};
+    }
+    else if (choice == "3"){
+
+        string name ;
+        cout << endl;
+        cout << "Enter name for Player U: ";
+        getline(cin >> ws, name);
+
+        name += " (U)";
+
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name, 'U', PlayerType::HUMAN);
+        shared_ptr<RandomPlayer<char>> player1 = make_shared<RandomPlayer<char>>("Random Computer", 'S');
+
+        return {player1, player2};
+    }
+        else if (choice == "4"){
+
+
+
+        shared_ptr<RandomPlayer<char>> player1 = make_shared<RandomPlayer<char>>("Random Computer (S)", 'S');
+        shared_ptr<RandomPlayer<char>> player2 = make_shared<RandomPlayer<char>>("Random Computer (U)", 'U');
+
+        return {player1, player2};
+    }
+
+
+    
 }
  
 optional<Move<char>> SUSConsoleUI::get_human_move(const Player<char>& player) {
     int x, y;
-    cout << "\n" << player.get_name() << " (" << player.get_symbol()
-        << "), enter x and y (0 to 2): ";
+    cout << "\n" << player.get_name() << ", enter x and y (0 to 2): ";
  
     while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         cin.clear();
