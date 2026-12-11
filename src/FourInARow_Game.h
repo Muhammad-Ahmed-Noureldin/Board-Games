@@ -4,3 +4,33 @@
 #include "Framework/BoardGame_Framework.h"
 using namespace std;
 using namespace bgf;
+
+class FourBoard:public Board<char>
+{
+    private:
+    static constexpr char BLANK = ' ';
+    bool FourInRow(const Player<char>& player) const;
+    bool FourInColumn(const Player<char>& player) const;
+    bool FourInDiagonal(const Player<char>& player) const;
+
+public:
+    FourBoard();
+
+ bool update_board(const Move<char>& move) override;
+ bool undo_move(const Move<char>& move) override;
+ bool is_win(const Player<char>& player) const override;
+ bool is_draw(const Player<char>& player) const override;
+
+ unique_ptr<Board<char>> clone() const override;
+ vector<Move<char>> get_valid_moves(char symbol) const override;
+};
+
+
+class FourConsoleUI : public ConsoleUI<char> 
+{
+public:
+    FourConsoleUI();
+
+ array<shared_ptr<Player<char>>, 2> setup_players() override;
+ optional<Move<char>> get_human_move(const Player<char>& player) override;
+};
