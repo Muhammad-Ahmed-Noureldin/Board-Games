@@ -11,11 +11,11 @@
 #include "TicTacToe5x5_Game.h"
 #include "WordTicTacToe_Game.h"
 
-#include <array>
+
 #include <iostream>
 #include <limits>
 #include <string>
-#include <cmath>
+
 
 using namespace std;
 using namespace bgf;
@@ -34,12 +34,13 @@ int main() {
     cout << "7. SUS Tic-tac-toe" << endl;
     cout << "8. Infinity Tic-tac-toe" << endl;
     cout << "9. Diamond Tic-tac-toe" << endl;
+    cout << "10. Four In A Row " << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
     //___________________________________________________________________________________________
-    while( !(cin >> Game)||Game[0]-'0'>9 || Game[0]-'0'<1 || Game.length()>1){ // change here!!!
+    while( !(cin >> Game)||Game[0]-'0'>10 || Game[0]-'0'<1 || Game.length()>2){ // change here!!!
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
@@ -164,6 +165,19 @@ int main() {
 
         auto board = make_shared<DiamondBoard>();
         auto ui = make_shared<DiamondUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+    }
+    else if(Game =="10"){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Four IN A Row !!!" << endl<< endl;
+
+        auto board = make_shared<FourBoard>();
+        auto ui = make_shared<FourConsoleUI>();
         auto players = ui->setup_players();
 
         GameEngine<char> game(board, players, ui);

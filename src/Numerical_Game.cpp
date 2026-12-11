@@ -72,31 +72,51 @@ vector<Move<int>> Numerical_Board::get_valid_moves(int symbol) const{
 //-------------------------Numerical ConsoleUI---------------------------------
 array<std::shared_ptr<Player<int>>, 2>  Numerical_ConsoleUI::setup_players()
 {
-    auto create_Player=[this](const string& label ,int symbol)-> shared_ptr<Player<int>> 
-    {
-        string name= this->prompt_player_name(label);// wait
-        int choice=1;
-        std::cout << "Choose " << label << " type:\n"
-            << "1. Human\n"
-            << "2. Random Computer\n";
-        while(!(cin >> choice) || choice>2 || choice<1)
-        {
-            cin.clear();
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            cout << "Invalid!!!\n";
-            cout << "Enter 1 or 2 : ";
-        }
-        switch(choice)
-        {
-            case 1:
-            return make_shared<Player<int>>(name,symbol,PlayerType::HUMAN);
-            case 2:
-            return make_shared<Numerical_RandomPlayer>(name,symbol);
-            default:
-            return make_shared<Player<int>>(name,symbol,PlayerType::HUMAN);
-        }
-    };
-    return {create_Player("Player 1",1),create_Player("Player 2",2)};
+    cout << endl;
+    cout << "1. Human VS Human" << endl;
+    cout << "2. Human VS Random Computer" << endl;
+    cout << "3. Random Computer VS Human" << endl;
+    cout << "4. Random Computer VS Random Computer" << endl;
+    cout << endl;
+    cout << "Enter your choice (1 to 4): ";
+
+    string choice;
+    cin >> choice;
+    while (choice != "1" && choice != "2" && choice != "3" && choice != "4") {
+        cout << "Invalid choice. Please enter a number from 1 to 4: ";
+        cin >> choice;
+    }
+
+    if (choice == "1") {
+        string name1, name2;
+        cout << "Enter name for Player 1 (odd numbers): ";
+        getline(cin >> ws, name1);
+        cout << "Enter name for Player 2 (even numbers): ";
+        getline(cin >> ws, name2);
+        shared_ptr<Player<int>> player1 = make_shared<Player<int>>(name1, 1, PlayerType::HUMAN);
+        shared_ptr<Player<int>> player2 = make_shared<Player<int>>(name2, 2, PlayerType::HUMAN);
+        return {player1, player2};
+    }
+    else if (choice == "2") {
+        string name;
+        cout << "Enter name for Player 1 (odd numbers): ";
+        getline(cin >> ws, name);
+        shared_ptr<Player<int>> player1 = make_shared<Player<int>>(name, 1, PlayerType::HUMAN);
+        shared_ptr<Numerical_RandomPlayer> player2 = make_shared<Numerical_RandomPlayer>("Random Computer", 2);
+        return {player1, player2};
+    }
+    else if (choice == "3") {
+        string name;
+        cout << "Enter name for Player 2 (even numbers): ";
+        getline(cin >> ws, name);
+        shared_ptr<Numerical_RandomPlayer> player1 = make_shared<Numerical_RandomPlayer>("Random Computer", 1);
+        shared_ptr<Player<int>> player2 = make_shared<Player<int>>(name, 2, PlayerType::HUMAN);
+        return {player1, player2};
+    }
+
+    shared_ptr<Numerical_RandomPlayer> player1 = make_shared<Numerical_RandomPlayer>("Random Computer (Player 1)", 1);
+    shared_ptr<Numerical_RandomPlayer> player2 = make_shared<Numerical_RandomPlayer>("Random Computer (Player 2)", 2);
+    return {player1, player2};
 }
 
 optional<Move<int>>Numerical_ConsoleUI::get_human_move(const Player<int>& player)

@@ -126,17 +126,51 @@ optional<Move<char>> Word_RandomPlayer::choose_move(){
 //------------------------Word_ConsoleUI-------------------------------
 array<std::shared_ptr<Player<char>>, 2> Word_ConsoleUI::setup_players()
 {
-    auto set_player=[this](string label,char symbol) ->shared_ptr<Player<char>>
-    {
-        string name=prompt_player_name(label);
-        cout << '\n';
-        PlayerType type=prompt_player_type(label);
-        cout << '\n';
-        if(type==PlayerType::HUMAN) return make_shared<Player<char>>(name,symbol,PlayerType::HUMAN);
-        else if(type==PlayerType::RANDOM){return make_shared<Word_RandomPlayer>(name,symbol);}
-        else if(type==PlayerType::AI) {return nullptr;}
-    };
-    return {set_player("player 1"s,'1'),set_player("player 2"s,'2')};
+    cout << endl;
+    cout << "1. Human VS Human" << endl;
+    cout << "2. Human VS Random Computer" << endl;
+    cout << "3. Random Computer VS Human" << endl;
+    cout << "4. Random Computer VS Random Computer" << endl;
+    cout << endl;
+    cout << "Enter your choice (1 to 4): ";
+
+    string choice;
+    cin >> choice;
+    while (choice != "1" && choice != "2" && choice != "3" && choice != "4") {
+        cout << "Invalid choice. Please enter a number from 1 to 4: ";
+        cin >> choice;
+    }
+
+    if (choice == "1") {
+        string name1, name2;
+        cout << "Enter name for Player 1: ";
+        getline(cin >> ws, name1);
+        cout << "Enter name for Player 2: ";
+        getline(cin >> ws, name2);
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name1, '1', PlayerType::HUMAN);
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name2, '2', PlayerType::HUMAN);
+        return {player1, player2};
+    }
+    else if (choice == "2") {
+        string name;
+        cout << "Enter name for Player 1: ";
+        getline(cin >> ws, name);
+        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name, '1', PlayerType::HUMAN);
+        shared_ptr<Word_RandomPlayer> player2 = make_shared<Word_RandomPlayer>("Random Computer", '2');
+        return {player1, player2};
+    }
+    else if (choice == "3") {
+        string name;
+        cout << "Enter name for Player 2: ";
+        getline(cin >> ws, name);
+        shared_ptr<Word_RandomPlayer> player1 = make_shared<Word_RandomPlayer>("Random Computer", '1');
+        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name, '2', PlayerType::HUMAN);
+        return {player1, player2};
+    }
+
+    shared_ptr<Word_RandomPlayer> player1 = make_shared<Word_RandomPlayer>("Random Computer (Player 1)", '1');
+    shared_ptr<Word_RandomPlayer> player2 = make_shared<Word_RandomPlayer>("Random Computer (Player 2)", '2');
+    return {player1, player2};
 }
 
 optional<Move<char>> Word_ConsoleUI::get_human_move(const Player<char>& player)
