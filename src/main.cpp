@@ -10,6 +10,7 @@
 #include "TicTacToe4x4_Game.h"
 #include "TicTacToe5x5_Game.h"
 #include "WordTicTacToe_Game.h"
+#include "XO.h"
 
 
 #include <iostream>
@@ -25,29 +26,46 @@ int main() {
     cout << "Welcome to our Board Games Project !!!" << endl;
     cout << "The Available Games Are :" << endl << endl;
 
-    cout << "1. Memory Tic Tac Toe" <<endl ;
-    cout << "2. 4x4 Tic Tac Toe"<< endl ;
-    cout << "3. Numerical Tic-Tac-Toe"<< endl;
-    cout << "4. Misere Tic Tac Toe" << endl ;
-    cout << "5. Pyramid Tic Tac Toe" << endl;
-    cout << "6. Word Tic-tac-toe" << endl;
-    cout << "7. SUS Tic-tac-toe" << endl;
-    cout << "8. Infinity Tic-tac-toe" << endl;
-    cout << "9. Diamond Tic-tac-toe" << endl;
-    cout << "10. Four In A Row " << endl;
-    cout << "11. 5 x 5 Tic Tac Toe " << endl;
+    cout << "1. Classic Tic Tac Toe" << endl;
+    cout << "2. Memory Tic Tac Toe" <<endl ;
+    cout << "3. 4x4 Tic Tac Toe"<< endl ;
+    cout << "4. Numerical Tic-Tac-Toe"<< endl;
+    cout << "5. Misere Tic Tac Toe" << endl ;
+    cout << "6. Pyramid Tic Tac Toe" << endl;
+    cout << "7. Word Tic-tac-toe" << endl;
+    cout << "8. SUS Tic-tac-toe" << endl;
+    cout << "9. Infinity Tic-tac-toe" << endl;
+    cout << "10. Diamond Tic-tac-toe" << endl;
+    cout << "11. Four In A Row " << endl;
+    cout << "12. 5 x 5 Tic Tac Toe " << endl;
     cout << endl;
     cout << "Enter The Number Of The Game You Wish To Play : ";
 
     string Game ;
     //___________________________________________________________________________________________
-    while( !(cin >> Game)||Game[0]-'0'>11 || Game[0]-'0'<1 || Game.length()>2){ // change here!!!
+    while( !(cin >> Game)||Game[0]-'0'>12 || Game[0]-'0'<1 || Game.length()>2){ // change here!!!
         cin.clear();
         cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         cout << "Invalid Choice, Please Enter The Number Of The Game You Wish To Play : ";
     }
 
+
     if(Game == "1"){
+
+        cout << endl << endl;
+        cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
+        cout << "Welcome To Classic Tic Tac Toe !!!" << endl;
+
+        auto board = make_shared<classicBoard>();
+
+        auto ui = make_shared<classicUI>();
+        auto players = ui->setup_players();
+
+        GameEngine<char> game(board, players, ui);
+        game.run();
+        
+    }
+    if(Game == "2"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -62,7 +80,7 @@ int main() {
         game.run();
         ui->display_board_matrix(board->get_board_matrix());
     }
-    else if(Game == "2"){
+    else if(Game == "3"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -77,7 +95,7 @@ int main() {
         game.run();
         
     }
-    else if(Game=="3")
+    else if(Game=="4")
     {
         cout << endl;
         cout << "==============Welcome To Numerical Tic-Tac-Toe !!!==============" << endl << endl;
@@ -90,7 +108,7 @@ int main() {
 
 
     }
-    else if(Game == "4"){
+    else if(Game == "5"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -104,7 +122,7 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
     }
-    else if(Game == "5"){
+    else if(Game == "6"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -119,7 +137,7 @@ int main() {
         game.run();
 
     }
-    else if(Game =="6")
+    else if(Game =="7")
     {
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -132,7 +150,7 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
     }
-    else if(Game =="7"){
+    else if(Game =="8"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -145,7 +163,7 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
     }
-    else if(Game =="8"){
+    else if(Game =="9"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -158,7 +176,7 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
     }
-    else if(Game =="9"){
+    else if(Game =="10"){
 
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -171,7 +189,7 @@ int main() {
         GameEngine<char> game(board, players, ui);
         game.run();
     }
-    else if(Game =="10"){
+    else if(Game =="11"){
 
         // cout << endl << endl;
         // cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
@@ -184,7 +202,7 @@ int main() {
         // GameEngine<char> game(board, players, ui);
         // game.run();
     }
-    else if(Game=="11")
+    else if(Game=="12")
     {
         cout << endl << endl;
         cout << "------------------------------------------------------------------------------------" << endl << endl << endl;
