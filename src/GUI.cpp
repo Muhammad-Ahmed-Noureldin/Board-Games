@@ -473,7 +473,6 @@ public:
     QLabel* previewName;
     QComboBox* kindBox[2];
     QLineEdit* nameEdit[2];
-    QComboBox* speed;
 
     BoardWidget* board;
     QLabel *playerLabel[2], *banner, *infoBar, *rulesLabel, *moveLog, *valueCaption;
@@ -628,12 +627,6 @@ public:
             l->addWidget(nameEdit[i]);
         }
         kindBox[1]->setCurrentIndex(1);
-        l->addWidget(label("Computer move speed"));
-        speed = new QComboBox;
-        speed->addItem("Normal", 600);
-        speed->addItem("Slow", 1400);
-        speed->addItem("Fast", 80);
-        l->addWidget(speed);
         l->addStretch();
         auto* go = button("LAUNCH GAME ENGINE", "primary");
         QObject::connect(go, &QPushButton::clicked, this, [this] { launch(); });
@@ -826,7 +819,7 @@ public:
         refresh();
         if (over || paused || seats[turn].kind == Kind::Human) return;
         const int gen = generation;
-        QTimer::singleShot(speed->currentData().toInt(), this, [this, gen] {
+        QTimer::singleShot(80, this, [this, gen] {
             if (gen == generation) computerMove();
         });
     }
