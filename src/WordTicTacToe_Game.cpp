@@ -35,12 +35,9 @@ Word_Board::Word_Board():Board(3,3,blank){
     {
         auto check_is_valid=[this](string &word)->bool
         {
-            for(int i=0;i<validWords.size();i++)
+            if(validWords.find(word)!=validWords.end())
             {
-                if(word==validWords[i])
-                {
-                    return true;
-                }
+                return true;
             }
             return false;
         };
@@ -105,6 +102,17 @@ Word_Board::Word_Board():Board(3,3,blank){
         }
         return moves;
     }
+
+    bool Word_Board::undo_move(const Move<char>& move)
+    {
+        int x=move.get_x(); int y=move.get_y(); char symbol=move.get_symbol();
+
+        if(!in_bounds(x,y) || symbol==blank) return false;
+
+        board[x][y]=blank;
+        n_moves--;
+        return true;
+    }
 //---------------------------Word_RandomPlayer----------------------------
 
 Word_RandomPlayer::Word_RandomPlayer(string name,char symbol):RandomPlayer<char>(name,symbol){}
@@ -126,51 +134,19 @@ optional<Move<char>> Word_RandomPlayer::choose_move(){
 //------------------------Word_ConsoleUI-------------------------------
 array<std::shared_ptr<Player<char>>, 2> Word_ConsoleUI::setup_players()
 {
-    cout << endl;
-    cout << "1. Human VS Human" << endl;
-    cout << "2. Human VS Random Computer" << endl;
-    cout << "3. Random Computer VS Human" << endl;
-    cout << "4. Random Computer VS Random Computer" << endl;
-    cout << endl;
-    cout << "Enter your choice (1 to 4): ";
+    auto set_player = [this](string label,char symbol)->shared_ptr<Player<char>>
+    {
+        string name=prompt_player_name(label);
+        cout << '\n';
+        
+        PlayerType type = prompt_player_type(label);
+        cout << '\n';
 
-    string choice;
-    cin >> choice;
-    while (choice != "1" && choice != "2" && choice != "3" && choice != "4") {
-        cout << "Invalid choice. Please enter a number from 1 to 4: ";
-        cin >> choice;
-    }
-
-    if (choice == "1") {
-        string name1, name2;
-        cout << "Enter name for Player 1: ";
-        getline(cin >> ws, name1);
-        cout << "Enter name for Player 2: ";
-        getline(cin >> ws, name2);
-        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name1, '1', PlayerType::HUMAN);
-        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name2, '2', PlayerType::HUMAN);
-        return {player1, player2};
-    }
-    else if (choice == "2") {
-        string name;
-        cout << "Enter name for Player 1: ";
-        getline(cin >> ws, name);
-        shared_ptr<Player<char>> player1 = make_shared<Player<char>>(name, '1', PlayerType::HUMAN);
-        shared_ptr<Word_RandomPlayer> player2 = make_shared<Word_RandomPlayer>("Random Computer", '2');
-        return {player1, player2};
-    }
-    else if (choice == "3") {
-        string name;
-        cout << "Enter name for Player 2: ";
-        getline(cin >> ws, name);
-        shared_ptr<Word_RandomPlayer> player1 = make_shared<Word_RandomPlayer>("Random Computer", '1');
-        shared_ptr<Player<char>> player2 = make_shared<Player<char>>(name, '2', PlayerType::HUMAN);
-        return {player1, player2};
-    }
-
-    shared_ptr<Word_RandomPlayer> player1 = make_shared<Word_RandomPlayer>("Random Computer (Player 1)", '1');
-    shared_ptr<Word_RandomPlayer> player2 = make_shared<Word_RandomPlayer>("Random Computer (Player 2)", '2');
-    return {player1, player2};
+        if(type==PlayerType::HUMAN) return make_shared<Player<char>>(name,symbol,PlayerType::HUMAN);
+        else if(type==PlayerType::RANDOM) return make_shared<Word_RandomPlayer>(name,symbol);
+        else return make_shared<WordAI_Player>(name,symbol);
+    };
+    return{set_player("Player 1",'1'),set_player("Player 2",'2')};
 }
 
 optional<Move<char>> Word_ConsoleUI::get_human_move(const Player<char>& player)
@@ -198,3 +174,89 @@ optional<Move<char>> Word_ConsoleUI::get_human_move(const Player<char>& player)
     return Move<char>(x,y,sympol);
 }
 
+//-----------------------------WordAI_Player------------------------------
+
+WordAI_Player::WordAI_Player(string name, char symbol):Player<char>(name,symbol,PlayerType::AI){
+    Max_depth=3;
+}
+int WordAI_Player::minimax(Board<char>& sim_board, int depth,int alpha,int beta, bool is_maximizing) const
+{
+    if(!is_maximizing && sim_board.is_win(*this)) // -> for AI
+    {
+        return 10-depth;
+    }
+    if(is_maximizing && sim_board.is_win(*this))// ->for Human
+    {
+        return depth-10;
+    }
+    if(sim_board.is_draw(*this)) return 0;
+
+    if(depth>=Max_depth) return 0;
+
+
+    if(is_maximizing)
+    {
+        int best_score=std::numeric_limits<int>::min();
+        for(char letter='A'; letter<='Z';letter++)
+        {
+            vector<Move<char>>moves=sim_board.get_valid_moves(letter);
+            for(auto move : moves)
+            {
+                sim_board.update_board(move);
+                best_score=max(best_score,minimax(sim_board,depth+1,alpha,beta,false));
+                sim_board.undo_move(move);
+                alpha=max(alpha,best_score);
+                if(alpha>=beta) return best_score;
+            }
+        }
+        if (best_score == std::numeric_limits<int>::min()) return 0;
+        return best_score;
+    }
+    else
+    {
+        int best_score=std::numeric_limits<int>::max();
+        for(char letter='A'; letter<='Z';letter++)
+        {
+            vector<Move<char>>moves=sim_board.get_valid_moves(letter);
+            for(auto move : moves)
+            {
+                sim_board.update_board(move);
+                best_score=min(best_score,minimax(sim_board,depth+1,alpha,beta,true));
+                sim_board.undo_move(move);
+                beta=min(beta,best_score);
+                if(beta<=alpha) return best_score;
+            }
+        }
+        if (best_score == std::numeric_limits<int>::max()) return 0;
+        return best_score;
+    }
+}
+
+optional<Move<char>> WordAI_Player::choose_move()
+{
+    const Board<char>*board= this->get_board_ptr();
+    if (!board) return std::nullopt;
+
+    unique_ptr<Board<char>> sim_board= board->clone();
+    if (!sim_board) return std::nullopt;
+
+    vector<Move<char>>moves;
+    int best_score=std::numeric_limits<int>::min();
+    optional<Move<char>>best_move;
+    for(char letter ='A' ; letter<='Z';letter++)
+    {
+        moves=sim_board->get_valid_moves(letter);
+        for(auto move : moves)
+        {
+            sim_board->update_board(move);
+            int score=minimax(*sim_board,1,numeric_limits<int>::min(),numeric_limits<int>::max(),false);
+            if(score>best_score)
+            {
+                best_score=score;
+                best_move=move;
+            }
+            sim_board->undo_move(move);
+        }
+    }
+    return best_move;
+}
