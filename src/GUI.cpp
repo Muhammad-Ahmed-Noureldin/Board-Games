@@ -726,9 +726,12 @@ public:
         gameId = id;
         preview->setGame(id);
         previewName->setText(QString("%1. %2").arg(infoOf(id).number).arg(infoOf(id).name));
-        const bool smart = id == GameId::SUS && susAiAvailable();
+        const bool smart = (id == GameId::SUS && susAiAvailable()) || id == GameId::Word;
         for (auto* box : kindBox) {
-            if (smart && box->count() == 2) box->addItem("Smart AI (SUSAIPlayer)");
+            const QString smartName = id == GameId::Word
+                ? "Smart AI (WordAI_Player)" : "Smart AI (SUSAIPlayer)";
+            if (smart && box->count() == 2) box->addItem(smartName);
+            if (smart && box->count() == 3) box->setItemText(2, smartName);
             if (!smart && box->count() == 3) {
                 if (box->currentIndex() == 2) box->setCurrentIndex(1);
                 box->removeItem(2);
@@ -801,6 +804,8 @@ public:
         turnSeconds = 0;
         over = paused = false;
         log.clear();
+        infoBar->setStyleSheet(QString());
+        infoBar->setMinimumHeight(0);
         board->id = gameId;
         board->state = state.get();
         board->lastR = board->lastC = -1;
@@ -832,7 +837,15 @@ public:
         if (seats[turn].kind == Kind::Random) {
             std::uniform_int_distribution<size_t> d(0, mv.size() - 1);
             m = mv[d(extra::rng())];
-        } else {   // only offered for SUS
+        } else if (gameId == GameId::Word) {
+            WordAI_Player ai(seats[turn].name.toStdString(), symbolFor(gameId, turn));
+            attachBoard(ai, state->charBoard(), 0);
+            QApplication::setOverrideCursor(Qt::WaitCursor);
+            const auto best = ai.choose_move();
+            QApplication::restoreOverrideCursor();
+            if (!best) return;
+            m = {best->get_x(), best->get_y(), best->get_symbol(), -1, -1};
+        } else {   // Smart AI is currently offered for SUS and Word
             SUSAIPlayer ai(seats[turn].name.toStdString(), symbolFor(gameId, turn));
             attachBoard(ai, state->charBoard(), 0);
             QApplication::setOverrideCursor(Qt::WaitCursor);
@@ -895,12 +908,20 @@ public:
 
     void finish(int winner, const QString& note = QString()) {
         over = true;
-        QString msg = winner < 0 ? QString("It's a draw!") : QString("%1 wins!").arg(seats[winner].name);
-        if (!note.isEmpty()) msg = note + " " + msg;
+        const QString result = winner < 0
+            ? QString("It's a draw!")
+            : QString("%1 wins!").arg(seats[winner].name);
+        QString msg = result;
+        if (!note.isEmpty()) msg = note + " " + result;
         log << msg;
         refresh();
-        banner->setText(msg + "  Press F5 to play again.");
-        infoBar->setText("Game over.");
+        banner->setText("GAME OVER");
+        const QString accent = winner < 0 ? "#d6ad55" : winner == 0 ? "#e84c4c" : "#468ceb";
+        infoBar->setStyleSheet(QString(
+            "QLabel { background:#1c2636; border:2px solid %1; border-radius:8px; "
+            "padding:10px; color:#e8edf4; font-size:22px; font-weight:bold; }").arg(accent));
+        infoBar->setMinimumHeight(76);
+        infoBar->setText(msg + "\nPress F5 to play again.");
     }
 
     void togglePause() {
